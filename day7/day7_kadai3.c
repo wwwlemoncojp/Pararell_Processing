@@ -44,7 +44,7 @@ int main(){
                 hc[i][j] = a[i][j] + b[i][j];
             }
         }
-            end = omp_get_wtime();
+        end = omp_get_wtime();
 
     }
 

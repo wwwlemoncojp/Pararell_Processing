@@ -37,8 +37,10 @@ int main(){
         for(j = 0; j < Max; j++){
             float hcc = 0.0f;
             for (k = 0; k < Max; k++){
-                hcc += a[i][k] + b[k][j];
+                hcc += a[i][k] * b[k][j];
             }
+            hc[i][j] = hcc;
+            // printf("hc[%d][%d]\n", i, j);
         }
     }
     end = clock();
