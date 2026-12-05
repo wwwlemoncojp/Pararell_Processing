@@ -54,6 +54,10 @@ int main()
                     hc[i][j + 1] += a[i][k] * b[k][j + 1];
                     hc[i][j + 2] += a[i][k] * b[k][j + 2];
                     hc[i][j + 3] += a[i][k] * b[k][j + 3];
+                    hc[i][j + 4] += a[i][k] * b[k][j + 4];
+                    hc[i][j + 5] += a[i][k] * b[k][j + 5];
+                    hc[i][j + 6] += a[i][k] * b[k][j + 6];
+                    hc[i][j + 7] += a[i][k] * b[k][j + 7];
                 }
                 // printf("hc[%d][%d] : %d @ %d\n", i, j, omp_get_thread_num(), omp_get_num_threads());
             }
