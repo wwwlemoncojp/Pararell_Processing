@@ -29,9 +29,9 @@ int main(){
         }
     }
 
-    printf("a\n");
+    printf("\n");
             
-    start = clock();
+    start = omp_get_wtime();
 
     for(i = 0; i < Max; i++){
         for(j = 0; j < Max; j++){
@@ -43,13 +43,10 @@ int main(){
             // printf("hc[%d][%d]\n", i, j);
         }
     }
-    end = clock();
-
-
-
+    end = omp_get_wtime();
 
     printf("\nCal End\n");
-    printf("\nProcessing Time : %.10lf [s]", (double)((end - start) / CLOCKS_PER_SEC));
+    printf("\nProcessing Time : %.10lf [s]", (double)(end - start));
 
     for(i = 0; i < Max; i++){
         free(a[i]);
