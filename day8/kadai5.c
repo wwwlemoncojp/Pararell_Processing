@@ -46,7 +46,7 @@ int main()
         for (i = 0; i < Max; i++)
         {
             // printf("%d, %d\n", i, j);
-            for (j = 0; j < Max; j += 8)
+            for (j = 0; j < Max; j += 16)
             {
                 for (k = 0; k < Max; k++)
                 {
@@ -58,6 +58,14 @@ int main()
                     hc[i][j + 5] += a[i][k] * b[k][j + 5];
                     hc[i][j + 6] += a[i][k] * b[k][j + 6];
                     hc[i][j + 7] += a[i][k] * b[k][j + 7];
+                    hc[i][j + 8] += a[i][k] * b[k][j + 8];
+                    hc[i][j + 9] += a[i][k] * b[k][j + 9];
+                    hc[i][j + 10] += a[i][k] * b[k][j + 10];
+                    hc[i][j + 11] += a[i][k] * b[k][j + 11];
+                    hc[i][j + 12] += a[i][k] * b[k][j + 12];
+                    hc[i][j + 13] += a[i][k] * b[k][j + 13];
+                    hc[i][j + 14] += a[i][k] * b[k][j + 14];
+                    hc[i][j + 15] += a[i][k] * b[k][j + 15];
                 }
                 // printf("hc[%d][%d] : %d @ %d\n", i, j, omp_get_thread_num(), omp_get_num_threads());
             }
