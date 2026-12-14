@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 __global__ void HelloThread(){
-    printf("Hello Thread. (%d, %d, %d), (%d, %d, %d)\n", blockIdx.x, blockIdx.y, blockIdx.z, threadIdx.x, blockIdx.y, blockIdx.z);  
+    printf("Hello Thread. (%d, %d, %d), (%d, %d, %d), (%d)\n", blockIdx.x, blockIdx.y, blockIdx.z, threadIdx.x, blockIdx.y, blockIdx.z, blockIdx.x * blockDim.x + threadIdx.x);  
 
 }
 
