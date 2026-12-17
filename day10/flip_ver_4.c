@@ -56,9 +56,15 @@ int main()
 	for(j = 0; j < Ny; j++){
 		for(i = 0; i < Nx; i++){
 			ID = i + j * Nx;
-			h_IMG_output[ID] = 255 - h_IMG_input[ID];
+			h_IMG_save[ID] = h_IMG_input[(j + 1) * Nx - 1 - i];
 		}
 	}
+    for(j = 0; j < Ny; j++){
+        for(i = 0; i < Nx; i++){
+            ID = i + j * Nx;
+            h_IMG_output[ID] = h_IMG_save[ID];
+        }
+    }
 
 //時間計測終了
     end = omp_get_wtime();
@@ -67,7 +73,7 @@ int main()
 
 
 //出力用データをファイルに書き込む
-    fp = fopen("output1024convert_cpu.img", "w");     /*  書込みモードでファイルをオープンする  */
+    fp = fopen("output1024flipHor_cpu.img", "w");     /*  書込みモードでファイルをオープンする  */
    
     if(fp == NULL){
         printf("ファイルを作れませんでした");
