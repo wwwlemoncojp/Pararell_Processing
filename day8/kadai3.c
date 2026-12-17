@@ -38,7 +38,7 @@ int main()
 
     start = omp_get_wtime();
 
-#pragma omp parallel num_threads(1)
+#pragma omp parallel num_threads(4)
     {
         printf("%d", omp_get_num_threads());
 
