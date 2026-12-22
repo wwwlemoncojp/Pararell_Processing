@@ -17,15 +17,12 @@ int main()
 
     float *h_IMG_input;  /*  入力データ用  */
     float *h_IMG_output; /*  出力データ用  */
-    float *h_IMG_save;   /*  データ保持用  */
 
     h_IMG_input = (float *)malloc(sizeof(float) * Nx * Ny);  /*  入力データ用  */
     h_IMG_output = (float *)malloc(sizeof(float) * Nx * Ny); /*  出力データ用  */
-    h_IMG_save = (float *)malloc(sizeof(float) * Nx * Ny);   /* データ保持用 */
 
     memset(h_IMG_input, 0, sizeof(float) * Nx * Ny);  /*  入力データ用  */
     memset(h_IMG_output, 0, sizeof(float) * Nx * Ny); /*  出力データ用  */
-    memset(h_IMG_save, 0, sizeof(float) * Nx * Ny);   /* データ保持用 */
 
     // ファイルよりデータ入力
     FILE *fp; /*  入出ファイル用  */
@@ -62,8 +59,7 @@ int main()
             for (i = 0; i < Nx; i++)
             {
                 ID = i + j * Nx;
-                h_IMG_save[ID] = h_IMG_input[(j + 1) * Nx - 1 - i];
-                h_IMG_output[ID] = h_IMG_save[ID];
+                h_IMG_output[ID] = h_IMG_input[(j + 1) * Nx - 1 - i];
             }
         }
     }
