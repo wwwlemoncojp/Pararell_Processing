@@ -26,9 +26,10 @@ int main(){
     cudaMalloc(&Bd, grid * block * sizeof(double));
 
     cudaMemcpy(Ad, A, grid * block * sizeof(double), cudaMemcpyHostToDevice);
-    cudaMemcpy(Bd, B, grid * blocl * sizeof(double), cudaMemcpyHostToDevice);
+    cudaMemcpy(Bd, B, grid * block * sizeof(double), cudaMemcpyHostToDevice);
 
-    DataCheck <<< grid, block >>> (Ad);
+    DataCheck <<< grid, block >>> (Ad, Bd);
+
     cudaMemcpy(A, Ad, grid * block * sizeof(double), cudaMemcpyDeviceToHost);
     cudaMemcpy(B, Bd, grid * block * sizeof(double), cudaMemcpyDeviceToHost);
     
@@ -38,6 +39,7 @@ int main(){
     free(A);
     free(B);
     cudaFree(Ad);
+    cudaFree(Bd);
 
     return 0;
 }
