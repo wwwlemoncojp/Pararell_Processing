@@ -52,7 +52,8 @@ float alpha = 2.f;
 __global__ void convert_color
 (
 	float *d_IMG_input,
-	float *d_IMG_output
+	float *d_IMG_output,
+	float alpha
 )
 {
 	int X, Y, ID, i, j;
@@ -64,10 +65,10 @@ __global__ void convert_color
         for(i = 0; i < Nx; i++){
             ID = i + j * Nx;
             if(i > 0 && i < (Nx - 1)){
-                h_IMG_output[ID] = (h_IMG_input[ID - 1] - h_IMG_input[ID + 1])
+                d_IMG_output[ID] = (d_IMG_input[ID - 1] - d_IMG_input[ID + 1])
                 * 0.5 * alpha + 128;
             }else{
-                h_IMG_output[ID] = 128;
+                d_IMG_output[ID] = 128;
             }
         }
     }
@@ -141,7 +142,7 @@ int main
 
 
 	/* image processing */
-	convert_color <<< Dg, Db >>> (d_IMG_input, d_IMG_output);
+	convert_color <<< Dg, Db >>> (d_IMG_input, d_IMG_output, alpha);
 
 	cudaThreadSynchronize();
 
