@@ -20,9 +20,9 @@
 #define Nx 1024
 #define Ny 1024
 
-#define Db_x 256
-#define Db_y 1
-#define Db_z 1
+#define Db_x 16
+#define Db_y 16
+#define Db_z 4
 
 #define Dg_x (Nx / Db_x)
 #define Dg_y (Ny / Db_y)
